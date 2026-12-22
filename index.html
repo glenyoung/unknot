@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fffdfb"><title>Unknot</title>
+<style>html{background:#fffdfb;color:#3a1a22;font:italic 24px/1.35 Cochin,Georgia,serif}p{position:fixed;inset:0;margin:auto;height:4em;width:15em;max-width:86vw;text-align:center;opacity:0;transition:opacity .6s}p.on{opacity:1}</style></head>
+<body><p id="m" role="status"></p><script>
+(async()=>{const say=t=>{const m=document.getElementById('m');m.textContent=t;m.className='on'};
+const k=location.hash.slice(1);if(!k)return say('This page opens with the code on the card.');
+let d;try{const r=await fetch('thread.bin');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}catch(e){return say('The page didn’t load. Check your connection and scan the card again.')}
+try{const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12)));document.open();document.write(h);document.close()}catch(e){say('This page opens with the code on the card.')}})();
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
